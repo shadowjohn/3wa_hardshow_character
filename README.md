@@ -13,7 +13,9 @@
 
 從 GitHub 下載後，把 hardshow.css、fonts/ 和 font-license.txt 一起放到自己的網站。若 HTML 與 CSS 在同一目錄，上面的相對路徑不用改；不需要連 3wa，也不使用 3wa 當 CDN。
 
-[罕見寶展示頁](https://3wa.tw/demo/htm/hardshow_character/) · [罕見娘設計與提示詞](avatar_prompt.md)
+在下載的資料夾執行 python -m http.server 8000 --bind 127.0.0.1，再開 http://127.0.0.1:8000/example.html，即可試用純 HTML 範例。無需 PHP、JavaScript 或 3wa 網路連線。
+
+[純 HTML 範例](example.html) · [罕見寶展示頁](https://3wa.tw/demo/htm/hardshow_character/) · [罕見娘設計與提示詞](avatar_prompt.md)
 
 - 可用在 span、div；中文基本區不換成補字字形。整段可用 CSS 變數 --hardshow-fallback 指定平常字體。
 - 12-6170 是 CNS 編號，須先查到 Unicode U+F91E1。此為全字庫私用區對應，不保證在未載入本字型的其他系統得到同一字形。
