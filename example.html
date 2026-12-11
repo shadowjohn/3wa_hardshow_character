@@ -13,6 +13,8 @@
     .examples h2 { margin: 0; font-size: 1rem; }
     .glyph { font-size: 3.5rem; line-height: 1.4; }
     pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .try-editor { min-height: 6rem; padding: .9rem; border: 1px solid GrayText; border-radius: .65rem; cursor: text; font-size: 1.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .try-editor:focus { outline: 2px solid Highlight; outline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -32,6 +34,11 @@
       </section>
     </div>
     <p id="mixed" class="hardshow">也可混用：一般中文 ABC，罕字 &#x20BB7;、&#xF91E1;。</p>
+    <section aria-labelledby="try-title">
+      <h2 id="try-title">自己試個字</h2>
+      <p id="try-hint">點進去直接輸入或貼上罕字。只接受純文字，不送出或儲存。</p>
+      <div id="hs-editor" class="hardshow try-editor" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-labelledby="try-title" aria-describedby="try-hint" spellcheck="false">一般中文 ABC，罕用字 &#xF91E1;、&#x20BB7;。</div>
+    </section>
     <p>字型來源：數位發展部 CNS11643 中文標準交換碼全字庫。<a href="./font-license.txt">字型授權</a></p>
   </main>
 </body>
