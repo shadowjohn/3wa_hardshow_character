@@ -4,10 +4,16 @@
 
 ~~~html
 <link rel="stylesheet" href="./hardshow.css">
+<span class="hardshow">󹇡</span>
+<!-- 或是 -->
 <span class="hardshow">&#xF91E1;</span>
 ~~~
 
-將 hardshow.css 與 fonts/ 放在同一層，由 HTTP(S) 提供；若從另一網站跨域引用，字型伺服器須允許該來源跨域讀取字型。頁面本身用 UTF-8；十六進位 HTML 字元參照不必在編輯器直接輸入罕字。
+兩個 span 擇一即可。頁面用 UTF-8，直接貼字或使用十六進位 HTML 字元參照，瀏覽器都會顯示同一個字。
+
+從 GitHub 下載後，把 hardshow.css、fonts/ 和 font-license.txt 一起放到自己的網站。若 HTML 與 CSS 在同一目錄，上面的相對路徑不用改；不需要連 3wa，也不使用 3wa 當 CDN。
+
+[罕見寶展示頁](https://3wa.tw/demo/htm/hardshow_character/) · [罕見娘設計與提示詞](avatar_prompt.md)
 
 - 可用在 span、div；中文基本區不換成補字字形。整段可用 CSS 變數 --hardshow-fallback 指定平常字體。
 - 12-6170 是 CNS 編號，須先查到 Unicode U+F91E1。此為全字庫私用區對應，不保證在未載入本字型的其他系統得到同一字形。
