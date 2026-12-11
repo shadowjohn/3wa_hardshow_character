@@ -28,7 +28,7 @@
         <p class="hs-footnote">WOFF2 按需載入 <span aria-hidden="true">·</span> 顯示文字不需 JavaScript</p>
       </div>
       <figure class="hs-mascot">
-        <img src="hardshow-mascot.webp" width="645" height="860" fetchpriority="high" alt="罕見娘戴著圓框眼鏡，手舉一枚鉛字，托著活字盤。">
+        <img src="hardshow-mascot.webp?v=<?=filemtime(__DIR__ . '/hardshow-mascot.webp')?>" width="645" height="860" fetchpriority="high" alt="罕見娘戴著圓框眼鏡，手舉一枚鉛字，托著活字盤。">
         <figcaption><strong>罕見娘</strong><span lang="en">THE GLYPH ARCHIVIST</span></figcaption>
       </figure>
     </div>
@@ -62,11 +62,16 @@
     <p>在 <code>&lt;head&gt;</code> 引入樣式，把 <code>hardshow</code> 加在罕字或整段文字上。</p>
     <div class="hs-codebox">
       <div class="hs-codehead"><span lang="en">HTML</span><button id="hs-copy" type="button" hidden>複製範例</button></div>
-      <pre aria-label="HTML 使用範例"><code id="hs-snippet">&lt;link rel="stylesheet" href="/demo/htm/hardshow_character/hardshow.css"&gt;
+      <pre aria-label="HTML 使用範例"><code id="hs-snippet">&lt;link rel="stylesheet" href="./hardshow.css"&gt;
 &lt;span class="hardshow"&gt;&amp;#xF91E1;&lt;/span&gt;</code></pre>
     </div>
     <p id="hs-status" class="hs-status" role="status"></p>
-    <p class="hs-muted"><code>12-6170</code> 是 CNS 編號。先查對應的 Unicode 字碼，再用 <code>&amp;#xF91E1;</code> 這種寫法，不必在編輯器直接輸入罕字。跨站使用建議把 CSS 和 <code>fonts/</code> 一起放到自己的網站。</p>
+    <p class="hs-muted"><code>12-6170</code> 是 CNS 編號，對應的 Unicode 是 <code>U+F91E1</code>。兩種寫法擇一，顯示結果相同：</p>
+    <ul class="hs-muted">
+      <li>直接貼字（用 UTF-8 存檔）：<code>&lt;span class="hardshow"&gt;<span class="hardshow" data-syntax="literal">󹇡</span>&lt;/span&gt;</code></li>
+      <li>用字碼（不用在編輯器輸入罕字）：<code>&lt;span class="hardshow"&gt;&amp;#xF91E1;&lt;/span&gt;</code></li>
+    </ul>
+    <p class="hs-muted">跨站使用：把 CSS 和 <code>fonts/</code> 一起放到自己的網站。</p>
   </section>
   <footer class="hs-wrap hs-footer">
     <p>字型來源：數位發展部，<a href="https://www.cns11643.gov.tw/">CNS11643 中文標準交換碼全字庫</a>（正宋體 WOFF2 子集）。</p>
