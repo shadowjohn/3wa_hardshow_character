@@ -22,7 +22,7 @@
     <div class="hs-wrap hs-hero-grid">
       <div class="hs-intro">
         <p class="hs-kicker" lang="en">3WA / RARE GLYPH LAB</p>
-        <h1>讓罕用字<span>好好現身。</span></h1>
+        <h1>讓罕用字<span>好好現身</span></h1>
         <p class="hs-lead">一個 CSS、一個 class。不用裝字型，字還是文字，照樣能選取和複製。</p>
         <a class="hs-button" href="#quick">看怎麼接入 <span aria-hidden="true">↓</span></a>
         <p class="hs-footnote">WOFF2 按需載入 <span aria-hidden="true">·</span> 顯示文字不需 JavaScript</p>
@@ -63,6 +63,8 @@
     <div class="hs-codebox">
       <div class="hs-codehead"><span lang="en">HTML</span><button id="hs-copy" type="button" hidden>複製範例</button></div>
       <pre aria-label="HTML 使用範例"><code id="hs-snippet">&lt;link rel="stylesheet" href="./hardshow.css"&gt;
+&lt;span class="hardshow"&gt;<span class="hardshow" data-syntax="snippet-literal">󹇡</span>&lt;/span&gt;
+&lt;!-- 或是 --&gt;
 &lt;span class="hardshow"&gt;&amp;#xF91E1;&lt;/span&gt;</code></pre>
     </div>
     <p id="hs-status" class="hs-status" role="status"></p>
