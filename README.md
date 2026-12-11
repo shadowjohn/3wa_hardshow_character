@@ -1,0 +1,31 @@
+# 罕見寶 · 3WA Hardshow
+
+一個 CSS、一個 class。瀏覽器自行下載需要的 WOFF2，不用 JavaScript 或安裝全字庫。
+
+~~~html
+<link rel="stylesheet" href="./hardshow.css">
+<span class="hardshow">&#xF91E1;</span>
+~~~
+
+將 hardshow.css 與 fonts/ 放在同一層，由 HTTP(S) 提供；若從另一網站跨域引用，字型伺服器須允許該來源跨域讀取字型。頁面本身用 UTF-8；十六進位 HTML 字元參照不必在編輯器直接輸入罕字。
+
+- 可用在 span、div；中文基本區不換成補字字形。整段可用 CSS 變數 --hardshow-fallback 指定平常字體。
+- 12-6170 是 CNS 編號，須先查到 Unicode U+F91E1。此為全字庫私用區對應，不保證在未載入本字型的其他系統得到同一字形。
+- 支援範圍以 hardshow.css 的 unicode-range 為準，不包含來源字型沒有的字。
+- index.php 是 3WA 的 sample.php 版型範例，須放在 /demo/htm/hardshow_character/；CSS 和 fonts/ 可獨立搬到其他站。原本的 ebas927.ttf 是小篆，不是這套補字來源。
+
+## 重新產製
+
+1. 從 [全字庫](https://www.cns11643.gov.tw/opendata/Fonts_Sung.zip) 取得正宋體三支 TTF。
+2. 安裝 Python 套件：python -m pip install fonttools==4.58.0 brotli==1.2.1。
+3. 執行：
+
+~~~sh
+python build-hardshow.py --out ./output TW-Sung-98_1.ttf TW-Sung-Ext-B-98_1.ttf TW-Sung-Plus-98_1.ttf
+~~~
+
+同時保留 font-license.txt。換版時先更新 fonts/ 再更新 CSS；檔名含內容雜湊，容許舊版快取平滑過渡。
+
+字型來源：數位發展部，[CNS11643 中文標準交換碼全字庫](https://www.cns11643.gov.tw/)。詳細著作權與 OFL 1.1 見 [font-license.txt](font-license.txt)。
+
+製作：阿寶（dots）｜點子：羽山
