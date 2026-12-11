@@ -13,7 +13,7 @@
 
 從 GitHub 下載後，把 hardshow.css、fonts/ 和 font-license.txt 一起放到自己的網站。若 HTML 與 CSS 在同一目錄，上面的相對路徑不用改；不需要連 3wa，也不使用 3wa 當 CDN。
 
-在下載的資料夾執行 python -m http.server 8000 --bind 127.0.0.1，再開 http://127.0.0.1:8000/example.html，即可試用純 HTML 範例。無需 PHP、JavaScript 或 3wa 網路連線。
+在下載的資料夾執行 python -m http.server 8000 --bind 127.0.0.1，再開 http://127.0.0.1:8000/example.html，即可試用純 HTML 範例。基本顯示與試字無需 PHP、JavaScript 或 3wa 網路連線；「加入 200 字」使用本機的 try-more.js。
 
 [純 HTML 範例](example.html) · [罕見寶展示頁](https://3wa.tw/demo/htm/hardshow_character/) · [罕見娘設計與提示詞](avatar_prompt.md)
 

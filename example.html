@@ -40,8 +40,25 @@
       <div id="hs-editor" class="hardshow try-editor" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-labelledby="try-title" aria-describedby="try-hint" spellcheck="false">全字庫造字：&#xF91E1;
 Unicode 擴充字：&#x20BB7; &#x20D45; &#x210C1; &#x2A6A5; &#x3402;
 一般文字也能混著用：臺灣 ABC</div>
+      <p><button id="hs-load-samples" type="button" hidden>加入 200 字</button> <span id="hs-load-status" role="status"></span></p>
+        <template id="hs-sample-bank">
+&#x31C00; &#x31C02; &#x31C03; &#x31C04; &#x31C07; &#x31C22; &#x31C28; &#x31C2D; &#x31C2F; &#x31C30; &#x31C34; &#x31C35; &#x31C36; &#x31C3F; &#x31C44; &#x31C49;
+&#x31C52; &#x31C59; &#x31C62; &#x31C72; &#x31C75; &#x31C76; &#x31C77; &#x31C8C; &#x31C8F; &#x31C90; &#x31C95; &#x31C96; &#x31C97; &#x31C9A; &#x31C9B; &#x31C9D;
+&#x31CA7; &#x31CA8; &#x31CA9; &#x31CAF; &#x31CB2; &#x31CB4; &#x31CC1; &#x31CC3; &#x31CC9; &#x31CCA; &#x31CCE; &#x31CCF; &#x31CD0; &#x31CD4; &#x31CD5; &#x31CD6;
+&#x31CDB; &#x31CE1; &#x31CE4; &#x31CF6; &#x31CF7; &#x31CF8; &#x31CFF; &#x31D05; &#x31D0A; &#x31D16; &#x31D1D; &#x31D23; &#x31D26; &#x31D2B; &#x31D2E; &#x31D32;
+&#x31D42; &#x31D46; &#x31D47; &#x31D49; &#x31D4A; &#x31D4C; &#x31D4F; &#x31D50; &#x31D51; &#x31D58; &#x31D5A; &#x31D5B; &#x31D5D; &#x31D5E; &#x31D60; &#x31D63;
+&#x31D64; &#x31D66; &#x31D67; &#x31D6A; &#x31D6E; &#x31D6F; &#x31D72; &#x31D73; &#x31D74; &#x31D77; &#x31D78; &#x31D79; &#x31D7D; &#x31D83; &#x31D87; &#x31D89;
+&#x31D8B; &#x31D8D; &#x31D93; &#x31D94; &#x31D95; &#x31D96; &#x31D99; &#x31D9B; &#x31D9D; &#x31DA2; &#x31DA3; &#x31DA4; &#x31DA9; &#x31DAA; &#x31DAB; &#x31DB0;
+&#x31DB4; &#x31DB9; &#x31DBC; &#x31DBD; &#x31DC1; &#x31DCA; &#x31DCC; &#x31DCD; &#x31DCF; &#x31DD3; &#x31DD4; &#x31DD5; &#x31DD8; &#x31DDA; &#x31DDB; &#x31DDE;
+&#x31DDF; &#x31DE0; &#x31DE2; &#x31DE4; &#x31DE6; &#x31DE9; &#x31DEA; &#x31DEB; &#x31DF1; &#x31DFC; &#x31E29; &#x31E38; &#x31E3F; &#x31E42; &#x31E45; &#x31E48;
+&#x31E49; &#x31E4C; &#x31E5C; &#x31E5D; &#x31E5F; &#x31E61; &#x31E63; &#x31E68; &#x31E78; &#x31E7C; &#x31E7E; &#x31E8C; &#x31EBC; &#x31EBD; &#x31EBF; &#x31EC0;
+&#x31EC1; &#x31EC2; &#x31ED2; &#x31ED3; &#x31ED5; &#x31EDA; &#x31EDD; &#x31EE9; &#x31EEC; &#x31EEE; &#x31EF6; &#x31EF9; &#x31EFA; &#x31F03; &#x31F28; &#x31F30;
+&#x31F31; &#x31F3E; &#x31F3F; &#x31F40; &#x31F41; &#x31F45; &#x31F48; &#x31F53; &#x31F5D; &#x31F5E; &#x31F65; &#x31F74; &#x31F81; &#x31F85; &#x31F93; &#x31F94;
+&#x31F95; &#x31FAC; &#x31FB1; &#x31FB2; &#x31FBA; &#x31FC0; &#x31FC7; &#x31FEF;
+      </template>
     </section>
     <p>字型來源：數位發展部 CNS11643 中文標準交換碼全字庫。<a href="./font-license.txt">字型授權</a></p>
   </main>
+<script src="./try-more.js" defer></script>
 </body>
 </html>
