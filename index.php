@@ -1,25 +1,42 @@
 <?php
   require dirname(__DIR__, 3) . '/inc/config.php';
-  $include_mode = "bootstrap5";
+  $include_mode = 'bootstrap5';
+  $HEAD_TITLE = '罕見寶｜3WA 罕用字網頁字型';
+  $HEAD_DESCRIPTION = '一個 CSS、一個 class，讓瀏覽器顯示全字庫罕用字。';
   require "{$base_dir}/html.php";
   require "{$base_dir}/head.php";
 ?>
-<title>罕見寶｜3WA 罕用字網頁字型</title>
 <link rel="stylesheet" href="hardshow.css">
+<link rel="stylesheet" href="showcase.css?v=<?=filemtime(__DIR__ . '/showcase.css')?>">
 <?php
   require "{$base_dir}/head_end.php";
   require "{$base_dir}/body.php";
   require "{$base_dir}/top.php";
 ?>
-<main class="container py-5" style="max-width: 58rem">
-  <header class="mb-4">
-    <h1 class="display-5 fw-bold">罕見寶</h1>
-    <p class="lead mb-1">一個 CSS、一個 class，讓網頁上的罕用字現形。</p>
-    <p class="text-body-secondary mb-0">不用裝字型、不靠 JavaScript。字還是文字，可以選取和複製。</p>
+<main class="hs-show" lang="zh-Hant" data-bs-theme="dark">
+  <nav class="hs-nav hs-wrap" aria-label="罕見寶">
+    <a class="hs-brand" href="#hs-top"><span aria-hidden="true">字</span> 罕見寶</a>
+    <div><a href="#examples">字形展示</a><a href="#quick">快速使用</a><a href="https://github.com/shadowjohn/3wa_hardshow_character">GitHub ↗</a></div>
+  </nav>
+  <header class="hs-hero" id="hs-top">
+    <div class="hs-wrap hs-hero-grid">
+      <div class="hs-intro">
+        <p class="hs-kicker" lang="en">3WA / RARE GLYPH LAB</p>
+        <h1>讓罕用字<span>好好現身。</span></h1>
+        <p class="hs-lead">一個 CSS、一個 class。不用裝字型，字還是文字，照樣能選取和複製。</p>
+        <a class="hs-button" href="#quick">看怎麼接入 <span aria-hidden="true">↓</span></a>
+        <p class="hs-footnote">WOFF2 按需載入 <span aria-hidden="true">·</span> 顯示文字不需 JavaScript</p>
+      </div>
+      <figure class="hs-mascot">
+        <img src="hardshow-mascot.webp" width="645" height="860" fetchpriority="high" alt="罕見娘戴著圓框眼鏡，手舉一枚鉛字，托著活字盤。">
+        <figcaption><strong>罕見娘</strong><span lang="en">THE GLYPH ARCHIVIST</span></figcaption>
+      </figure>
+    </div>
   </header>
-  <section aria-labelledby="examples" class="mb-5">
-    <h2 id="examples" class="h4 mb-3">字形展示</h2>
-    <div class="row g-3">
+  <section id="examples" class="hs-wrap hs-section" aria-labelledby="hs-examples-title">
+    <p class="hs-kicker" lang="en">GLYPH SPECIMENS</p>
+    <h2 id="hs-examples-title">字形展示</h2>
+    <div class="hs-glyph-grid">
 <?php
   $glyphs = [
     [0xF91E1, 'CNS 12-6170 · 全字庫造字'],
@@ -31,27 +48,31 @@
   ];
   foreach ($glyphs as [$cp, $description]):
 ?>
-      <div class="col-6 col-md-4">
-        <div class="border rounded-3 p-3 text-center h-100">
-          <div class="hardshow display-4 lh-sm" data-code="<?=dechex($cp)?>">&#x<?=dechex($cp)?>;</div>
-          <code>U+<?=strtoupper(dechex($cp))?></code>
-          <div class="small text-body-secondary"><?=$description?></div>
-        </div>
-      </div>
+      <article class="hs-glyph">
+        <div class="hardshow hs-char" data-code="<?=dechex($cp)?>">&#x<?=dechex($cp)?>;</div>
+        <code>U+<?=strtoupper(dechex($cp))?></code>
+        <div class="hs-muted"><?=$description?></div>
+      </article>
 <?php endforeach; ?>
     </div>
   </section>
-  <section aria-labelledby="quick" class="mb-5">
-    <h2 id="quick" class="h4">快速使用</h2>
-    <p>在 <code>&lt;head&gt;</code> 引入樣式，再把 <code>hardshow</code> 加在罕字上。也可以套在整段，只有支援清單內的字會用到補充字型。</p>
-    <pre class="bg-body-tertiary border rounded-3 p-3"><code>&lt;link rel="stylesheet" href="/demo/htm/hardshow_character/hardshow.css"&gt;
+  <section id="quick" class="hs-wrap hs-section" aria-labelledby="hs-quick-title">
+    <p class="hs-kicker" lang="en">QUICK START</p>
+    <h2 id="hs-quick-title">快速使用</h2>
+    <p>在 <code>&lt;head&gt;</code> 引入樣式，把 <code>hardshow</code> 加在罕字或整段文字上。</p>
+    <div class="hs-codebox">
+      <div class="hs-codehead"><span lang="en">HTML</span><button id="hs-copy" type="button" hidden>複製範例</button></div>
+      <pre aria-label="HTML 使用範例"><code id="hs-snippet">&lt;link rel="stylesheet" href="/demo/htm/hardshow_character/hardshow.css"&gt;
 &lt;span class="hardshow"&gt;&amp;#xF91E1;&lt;/span&gt;</code></pre>
-    <p class="mb-0">不確定編輯器能不能貼入造字時，寫十六進位字元參照最方便；例如 <code>&amp;#xF91E1;</code>。<code>12-6170</code> 是 CNS 編號，要先查到對應的 Unicode 字碼，不能直接貼編號。</p>
+    </div>
+    <p id="hs-status" class="hs-status" role="status"></p>
+    <p class="hs-muted"><code>12-6170</code> 是 CNS 編號。先查對應的 Unicode 字碼，再用 <code>&amp;#xF91E1;</code> 這種寫法，不必在編輯器直接輸入罕字。跨站使用建議把 CSS 和 <code>fonts/</code> 一起放到自己的網站。</p>
   </section>
-  <footer class="border-top pt-3 small text-body-secondary">
-    字型來源：數位發展部，<a href="https://www.cns11643.gov.tw/">CNS11643 中文標準交換碼全字庫</a>（正宋體，轉為 WOFF2 子集）。
-    <a href="https://www.cns11643.gov.tw/wordView.jsp?ID=811376">12-6170 字形資料</a> · <a href="font-license.txt">字型授權與來源</a>
+  <footer class="hs-wrap hs-footer">
+    <p>字型來源：數位發展部，<a href="https://www.cns11643.gov.tw/">CNS11643 中文標準交換碼全字庫</a>（正宋體 WOFF2 子集）。</p>
+    <p><a href="https://www.cns11643.gov.tw/wordView.jsp?ID=811376">12-6170 字形資料</a> · <a href="font-license.txt">字型授權與來源</a> · <a href="https://github.com/shadowjohn/3wa_hardshow_character">GitHub</a></p>
   </footer>
 </main>
+<script src="showcase.js?v=<?=filemtime(__DIR__ . '/showcase.js')?>" defer></script>
 </body>
 </html>
